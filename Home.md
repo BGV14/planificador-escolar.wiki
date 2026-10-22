@@ -1,56 +1,85 @@
-# Planificador escolar · Wiki académica
+# Instalación y configuración
 
-Esta Wiki documenta **v1.0.0**, publicada el **22 de octubre de 2026** sobre el commit [`4ac89e5`](https://github.com/BGV14/planificador-escolar/tree/4ac89e57bb247e6764c3518d4777f3a85d894a3b). Es una referencia de la entrega académica, no una certificación de producción ni documentación de cambios posteriores.
+Trabaje con el código de **v1.0.0**, no con una rama posterior. Necesita JDK 21, el wrapper Maven incluido y Node.js compatible con las dependencias Vite del archivo de bloqueo. Consulte el [README fijado](https://github.com/BGV14/planificador-escolar/blob/4ac89e57bb247e6764c3518d4777f3a85d894a3b/README.md) para la caché local de Maven.
 
-## Comenzar
+## Preparar el primer inicio
 
-| Necesidad | Página |
+Defina las variables en el entorno del proceso mediante su mecanismo local de secretos; no publique valores ni los incorpore al repositorio. No se presupone carga automática de archivos `.env`.
+
+| Variable | Uso |
 |---|---|
-| Preparar el entorno local | [Instalación y configuración](Instalacion-y-configuracion) |
-| Comprender componentes y datos | [Arquitectura y datos](Arquitectura-y-datos) |
-| Planificar, importar y exportar | [Guía de uso](Guia-de-uso) |
-| Contribuir y revisar cambios | [Git y trabajo en equipo](Git-y-trabajo-en-equipo) |
-| Consultar evidencias y límites | [Versiones, evidencias y límites](Versiones-evidencias-y-limites) |
-| Preparar comprobaciones sin confundirlas con resultados | [Pruebas y seguridad](Pruebas-y-seguridad) |
-| Diagnosticar problemas frecuentes | [Solución de problemas](Solucion-de-problemas) |
-| Relacionar entrega y evaluación académica | [Rúbrica y evidencias](Rubrica-y-evidencias) |
+| `PLANNER_ADMIN_USERNAME` | Usuario administrador de inicialización |
+| `PLANNER_ADMIN_PASSWORD` | Contraseña: mínimo 12 caracteres y máximo 72 bytes UTF-8 |
+| `PLANNER_SCHOOL_NAME` | Nombre de la escuela |
+| `PLANNER_SCHOOL_YEAR` | Opcional; predeterminado 2026 |
+| `PLANNER_LEVEL` | Opcional; predeterminado PRIMARY |
+| `PLANNER_GRADE` | Opcional; predeterminado 6; edad en INITIAL, grado en otros niveles |
 
-## Qué incluye
+Una base vacía sin inicialización no permite acceso. El primer inicio aprovisiona escuela, administrador y contexto; los siguientes no restablecen credenciales ni sobrescriben planes. Retire los secretos de inicialización después del aprovisionamiento.
 
-La aplicación organiza áreas, temas, horarios, sesiones con fechas exactas y bloqueos por contexto académico. Incorpora autenticación ADMIN/TEACHER, importaciones con vista previa y confirmación, exportaciones mensuales XLSX/PDF y la mejora anual T1–T4 integrada mediante [PR #13](https://github.com/BGV14/planificador-escolar/pull/13).
+## Ejecutar en desarrollo
 
-**Avance anual** calcula cobertura a partir del catálogo cargado del plan. La pantalla distinta **Temas del año** utiliza 17 temas sintéticos de demostración: no representa el currículo ni el avance real de una escuela.
+Desde la raíz, en PowerShell:
 
-## Antes de usar datos reales
+```powershell
+./backend/mvnw.cmd -f backend/pom.xml spring-boot:run '-Dspring-boot.run.profiles=dev'
+```
 
-Utilice únicamente datos académicos sintéticos hasta validar autenticación, permisos, PostgreSQL, persistencia, HTTPS y recuperación en el entorno autorizado. Esta Wiki no aporta esas pruebas. Las ampliaciones posteriores de superadministración, multicolegio, tutoría o asignación de cursos no pertenecen a esta versión.
+En otra terminal:
 
-[Consultar release v1.0.0](https://github.com/BGV14/planificador-escolar/releases/tag/v1.0.0) · [README de la versión](https://github.com/BGV14/planificador-escolar/blob/4ac89e57bb247e6764c3518d4777f3a85d894a3b/README.md)
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
 
-## Elegir un recorrido
+Abra la URL indicada por Vite, normalmente `http://127.0.0.1:5173`. Su proxy dirige `/api` a `127.0.0.1:8080`. `dev` usa H2 persistente local; no es una base productiva.
 
-### Para una demostración local
+## Producción y comprobaciones
 
-1. Prepare el entorno y aprovisione una base vacía con datos sintéticos.
-2. Abra el contexto académico correcto y configure un área, tema y sesión.
-3. Consulte **Avance anual**, pruebe sus filtros y vuelva al calendario.
-4. Revise una importación antes de confirmarla; descargue una exportación representativa.
-5. Registre lo observado y sus límites, sin presentar este recorrido como prueba ya ejecutada.
+El perfil predeterminado `prod` exige `PLANNER_DATABASE_URL` (JDBC PostgreSQL), `PLANNER_DATABASE_USERNAME` y `PLANNER_DATABASE_PASSWORD`; no recurre a H2. Mantenga credenciales fuera de la URL y valide TLS, HTTPS, copias de seguridad y restauración antes de datos reales.
 
-### Para revisar la entrega académica
+Como instrucciones de comprobación, no ejecutadas al crear esta Wiki: `npm test` y `npm run build` desde frontend; `./backend/mvnw.cmd -f backend/pom.xml verify` desde la raíz. [Límites de la versión](Versiones-evidencias-y-limites).
 
-1. Abra el árbol del commit fijado y la release, no una rama que pueda avanzar.
-2. Siga la relación T1–T4 → PR → integración en **Git y trabajo en equipo**.
-3. Consulte la matriz de **Rúbrica y evidencias** para separar evidencia disponible y brechas.
-4. Use **Pruebas y seguridad** como plan reproducible, no como certificado de aprobación.
+## Obtener exactamente la versión documentada
 
-## Convenciones de esta Wiki
+Los comandos siguientes son instrucciones para una copia nueva; no modifican el repositorio remoto. Si ya tiene trabajo local, consérvelo y no cambie de referencia sin revisarlo.
 
-| Expresión | Significado |
-|---|---|
-| Configurado | Existe configuración o código en la versión; no implica ejecución verificada |
-| Esperado | Resultado que debe comprobar quien ejecuta el caso |
-| Histórico | Evidencia de una fecha anterior; no auditoría del estado actual |
-| Ensayo local | Práctica controlada distinta del producto publicado |
+```powershell
+git clone https://github.com/BGV14/planificador-escolar.git
+cd planificador-escolar
+git switch --detach v1.0.0
+git rev-parse HEAD
+```
 
-Los ejemplos emplean identificadores genéricos. No incluya contraseñas, archivos de importación privados ni información de estudiantes en comentarios, Issues o capturas públicas.
+El último comando debe mostrar `4ac89e57bb247e6764c3518d4777f3a85d894a3b`. El estado separado permite consultar la entrega sin confundirla con cambios nuevos; para desarrollar, cree una rama propia antes de editar.
+
+## Comprobar herramientas antes de descargar dependencias
+
+```powershell
+java -version
+node --version
+npm --version
+```
+
+Confirme Java 21 y que `JAVA_HOME` apunte a ese JDK. No se fija aquí una versión mínima de Node sin contrastar los requisitos de las dependencias bloqueadas. `npm ci` respeta el lockfile y requiere acceso al registro de paquetes; la primera ejecución del wrapper Maven también puede descargar herramientas y dependencias. No se realizaron esas descargas para elaborar la Wiki.
+
+### Seleccionar el perfil conscientemente
+
+| Entorno | Selección | Datos y requisitos |
+|---|---|---|
+| Desarrollo local | `spring-boot.run.profiles=dev` | H2 de archivo; datos locales persistentes, no desechables por defecto |
+| Producción | `prod`, predeterminado | Tres variables `PLANNER_DATABASE_*`; PostgreSQL y perímetro HTTPS previamente autorizados |
+| Pruebas | Configuración de los tests | Fixtures sintéticos; no sustituye una prueba con PostgreSQL desplegado |
+
+No copie una base H2 de desarrollo a un servidor público. No elimine su archivo para resolver un error de arranque: antes determine si contiene información que deba conservarse.
+
+## Confirmar el arranque local
+
+- Compruebe que el backend termina su inicio sin errores de migración.
+- Mantenga backend y Vite en terminales separadas; abra la URL que Vite indique realmente.
+- Si el puerto 5173 está ocupado, Vite puede indicar otro; no suponga que la pestaña anterior apunta al proceso correcto.
+- Use la cuenta aprovisionada; iniciar otra vez no cambia su contraseña.
+- Tras un inicio correcto, retire del entorno los secretos temporales de inicialización.
+
+La configuración del proxy está en [vite.config.ts](https://github.com/BGV14/planificador-escolar/blob/4ac89e57bb247e6764c3518d4777f3a85d894a3b/frontend/vite.config.ts). El código de inicialización está en [Bootstrap.java](https://github.com/BGV14/planificador-escolar/blob/4ac89e57bb247e6764c3518d4777f3a85d894a3b/backend/src/main/java/pe/edu/planner/config/Bootstrap.java). Para errores concretos, consulte [Solución de problemas](Solucion-de-problemas).
