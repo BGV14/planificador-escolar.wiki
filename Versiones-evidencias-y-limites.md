@@ -31,3 +31,30 @@ Los comandos de pruebas de [instalación](Instalacion-y-configuracion) son instr
 No cargue datos de estudiantes o docentes reales mientras esos límites sigan pendientes. El [README fijado](https://github.com/BGV14/planificador-escolar/blob/4ac89e57bb247e6764c3518d4777f3a85d894a3b/README.md) detalla contratos y preparación del despliegue; sus referencias históricas no acreditan un servicio productivo.
 
 [Volver al inicio](Home).
+
+## Cómo leer una evidencia
+
+| Evidencia | Permite afirmar | No permite afirmar |
+|---|---|---|
+| Archivo de configuración del commit | Tecnología, perfil y variables declaradas | Que el servicio arrancó correctamente |
+| Test con aserciones en el tag | Caso que el código de pruebas pretende comprobar | Que se ejecutó y pasó en el entorno actual |
+| PR y revisión histórica | Propuesta, conversación y revisión registrada | Que todos los problemas quedaron corregidos |
+| Commit integrado y tag | Identidad de la entrega publicada | Que funciona con datos reales en producción |
+| Tablero e Issue | Organización y seguimiento documentados | Que una tarjeta terminada equivale a prueba funcional |
+| Exportación v4 | Instantánea de datos admitida por el formato | Recuperación automática o restauración operativa probada |
+
+## Registro recomendado al ejecutar comprobaciones
+
+Conserve fecha, sistema, referencia exacta, comando, resultado y alcance. Registre también errores o comprobaciones omitidas. Use datos sintéticos y redacte registros antes de compartirlos: un diagnóstico puede contener identificadores o contenido privado.
+
+No copie números de pruebas de ramas posteriores al tag. Tampoco una declaración histórica del autor se convierte en una comprobación independiente realizada por esta Wiki. La página [Pruebas y seguridad](Pruebas-y-seguridad) separa los casos esperados de su ejecución pendiente.
+
+## Preparación para un entorno público
+
+Antes de confiar datos reales, debe existir evidencia del perímetro HTTPS, acceso privado a base de datos, TLS validado, permisos de aplicación, gestión de secretos, límites de solicitudes y exportaciones, capacidad y recuperación. El README identifica además tareas pendientes de respaldo/restauración y recuperación de contraseñas.
+
+Un sitio con recursos estáticos accesibles no prueba que la base esté lista ni que las operaciones autenticadas funcionen. Una configuración de cookies tampoco demuestra que el proxy real esté dentro del límite de confianza previsto.
+
+## Cambios posteriores
+
+Esta Wiki no apunta a una aplicación desplegada de otra referencia como si fuera v1.0.0. Para documentar otra entrega se debe fijar su propia referencia y volver a revisar fuentes, comportamiento y evidencias; no basta cambiar el encabezado de versión.
