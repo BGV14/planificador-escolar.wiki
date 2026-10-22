@@ -27,3 +27,36 @@ Estos pasos son una guía, no ejecuciones nuevas realizadas por esta Wiki. No pu
 Las revisiones históricas del 18–19/10 preceden a la integración del 22/10. El conflicto `8b085b4` fue un **ensayo local controlado**, no un incidente del equipo. Su tag anotado `practice-v0.1.0` no es la release del producto. No se acredita una automatización GitHub Actions implementada.
 
 [Versión y límites](Versiones-evidencias-y-limites) · [Documentación Git](https://git-scm.com/doc) · [Documentación GitHub](https://docs.github.com)
+
+## Preparar una contribución revisable
+
+| Momento | Pregunta que debe quedar respondida |
+|---|---|
+| Issue | ¿Qué problema resuelve, quién responde y cómo se comprobará? |
+| Rama | ¿Qué unidad aislada contiene y desde qué base parte? |
+| Commit | ¿Qué intención explica el mensaje y qué comportamiento/documento cambia? |
+| PR | ¿Qué se incluyó, qué se excluyó y qué comprobaciones se observaron realmente? |
+| Revisión | ¿Qué comentario se resolvió y con qué evidencia? |
+| Integración | ¿Qué commit reúne los cambios compatibles? |
+
+Un PR de calidad permite leer intención, diferencia y prueba sin reconstruir conversaciones privadas. No use una aprobación como sustituto de las comprobaciones. Distinga pruebas ejecutadas, instrucciones pendientes y observaciones de otra fecha.
+
+### Lista antes de solicitar revisión
+
+- [ ] La rama contiene una unidad coherente y no archivos generados o secretos.
+- [ ] El cambio y los límites están descritos en el PR.
+- [ ] Las comprobaciones tienen comando, referencia y resultado observado, o limitación explícita.
+- [ ] Las referencias a Issues y colaboradores corresponden al trabajo real.
+- [ ] No se presenta una fuente sintética como dato escolar real.
+
+## Resolver un conflicto sin perder intención
+
+La práctica documentada partió de dos cambios incompatibles sobre la misma línea. La resolución `8b085b4` conservó ambas reglas y dos padres. Ese hecho sirve para explicar el método; no prueba que el equipo sufriera ese conflicto al integrar el producto.
+
+Como procedimiento general: lea ambos cambios, acuerde el resultado, retire marcadores, compruebe contenido y comportamiento y solo entonces confirme la resolución. No basta borrar `<<<<<<<`, `=======` y `>>>>>>>` si se pierde una regla necesaria.
+
+## Hitos, etiquetas y publicación
+
+El milestone **Annual coverage dashboard** agrupó tareas de la mejora. Las etiquetas `enhancement`, `documentation` y prioridades high/medium describieron tipo y atención. Una captura histórica del tablero no acredita uso constante ni su estado actual.
+
+La release académica fija una referencia reproducible; no certifica despliegue. La Wiki tiene su propio historial Git, independiente de los commits de la aplicación. Consulte la [matriz académica](Rubrica-y-evidencias) antes de atribuir cumplimiento a una herramienta solamente por existir.
